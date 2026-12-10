@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin console &middot; SecureBank{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h1 class="h4 mb-0">Admin console</h1><span class="sb-muted">Branch operations overview</span></div>
+  <span class="badge badge-warn">staff only</span>
+</div>
+<nav class="nav nav-pills mb-3">
+  <a class="nav-link active" href="/manage/">Overview</a>
+  <a class="nav-link" href="/manage/customers/">Customers</a>
+  <a class="nav-link" href="/manage/accounts/">Accounts</a>
+  <a class="nav-link" href="/manage/transfers/">Transfers</a>
+  <a class="nav-link" href="/manage/security/">Security</a>
+</nav>
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="sb-card"><div class="sb-muted small text-uppercase">Customers</div><div class="sb-stat">{{ stats.customers }}</div></div></div>
+  <div class="col-md-3"><div class="sb-card"><div class="sb-muted small text-uppercase">Accounts</div><div class="sb-stat">{{ stats.accounts }}</div></div></div>
+  <div class="col-md-3"><div class="sb-card"><div class="sb-muted small text-uppercase">Deposits (EGP)</div><div class="sb-stat">{{ stats.balance|floatformat:2 }}</div></div></div>
+  <div class="col-md-3"><div class="sb-card"><div class="sb-muted small text-uppercase">Transfers</div><div class="sb-stat">{{ stats.transfers }}</div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="sb-card">
+    <div class="sb-section-title">Latest sign-in attempts</div>
+    <table class="table table-sm mb-0">
+      <thead><tr><th>User</th><th>IP</th><th>Result</th><th>Time</th></tr></thead>
+      <tbody>{% for a in recent_logins %}
+        <tr><td>{{ a.username_attempted }}</td><td class="sb-muted">{{ a.ip_address }}</td>
+        <td>{% if a.success %}<span class="badge badge-sb">ok</span>{% else %}<span class="badge badge-bad">failed</span>{% endif %}</td>
+        <td class="sb-muted small">{{ a.created_at|date:"d M H:i" }}</td></tr>
+      {% empty %}<tr><td colspan="4" class="sb-muted">No attempts yet.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div></div>
+  <div class="col-lg-6"><div class="sb-card">
+    <div class="sb-section-title">Latest transfers</div>
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Reference</th><th>From</th><th>To</th><th class="text-end">Amount</th></tr></thead>
+      <tbody>{% for t in recent_transfers %}
+        <tr><td>{{ t.reference }}</td><td>{{ t.source_account.account_number }}</td><td>{{ t.destination_label }}</td>
+        <td class="text-end">{{ t.amount|floatformat:2 }}</td></tr>
+      {% empty %}<tr><td colspan="4" class="sb-muted">No transfers yet.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div></div>
+</div>
+{% endblock %}

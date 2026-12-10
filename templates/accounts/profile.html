@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My profile &middot; SecureBank{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">My profile</h1>
+{% if info %}<div class="alert alert-success py-2">{{ info }}</div>{% endif %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="sb-card">
+      <form method="post" class="sb-form">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-6"><label for="full_name">Full name</label>
+            <input class="form-control" id="full_name" name="full_name" value="{{ user.full_name }}"></div>
+          <div class="col-md-6"><label for="username">Username</label>
+            <input class="form-control" id="username" value="{{ user.username }}" disabled></div>
+          <div class="col-md-6"><label for="email">E-mail</label>
+            <input class="form-control" id="email" name="email" value="{{ user.email }}"></div>
+          <div class="col-md-6"><label for="phone">Mobile number</label>
+            <input class="form-control" id="phone" name="phone" value="{{ user.phone }}"></div>
+          <div class="col-12"><label for="address">Address</label>
+            <input class="form-control" id="address" name="address" value="{{ user.address }}"></div>
+        </div>
+        <button class="btn btn-sb mt-4" type="submit">Save changes</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="sb-card">
+      <div class="sb-section-title">Security</div>
+      <p class="sb-muted">Change the password you use to sign in.</p>
+      <a class="btn btn-outline-secondary btn-sm" href="/change-password/">Change password</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

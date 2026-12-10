@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Dashboard &middot; SecureBank{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h4 mb-0">Good to see you, {{ user.display_name }}</h1>
+    <span class="sb-muted">Customer number {{ user.username }}</span>
+  </div>
+  <a class="btn btn-sb-teal" href="/transfer/">New transfer</a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-5">
+    <div class="sb-card sb-balance-card">
+      <div class="label">Total balance</div>
+      <div class="amount">{{ total|floatformat:2 }} <span style="font-size:1rem">EGP</span></div>
+      <div class="account mt-2">{{ accounts|length }} account{{ accounts|length|pluralize }} &middot; updated just now</div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="row g-3 h-100">
+      {% for account in accounts %}
+      <div class="col-sm-6">
+        <div class="sb-card">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="sb-muted small text-uppercase">{{ account.get_account_type_display }}</div>
+              <div class="sb-stat">{{ account.balance|floatformat:2 }} <span class="fs-6 sb-muted">EGP</span></div>
+              <div class="sb-muted small">{{ account.account_number }}</div>
+            </div>
+            <span class="badge badge-sb align-self-start">{{ account.status }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="sb-card">
+      <div class="d-flex justify-content-between mb-2">
+        <div class="sb-section-title mb-0">Recent activity</div>
+        <a class="small" href="/transactions/">View all</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Reference</th><th>Description</th><th>To</th><th class="text-end">Amount</th><th>Date</th></tr></thead>
+          <tbody>
+          {% for t in recent %}
+            <tr>
+              <td><a href="/transactions/{{ t.id }}/">{{ t.reference }}</a></td>
+              <td>{{ t.description|default:"-" }}</td>
+              <td>{{ t.destination_label }}</td>
+              <td class="text-end">{{ t.amount|floatformat:2 }} EGP</td>
+              <td class="sb-muted small">{{ t.created_at|date:"d M Y H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="sb-muted">No transfers yet. Use the button above to send your first one.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="sb-card">
+      <div class="sb-section-title">Money received</div>
+      {% for t in incoming %}
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <div><div>{{ t.source_account.user.display_name }}</div>
+            <div class="sb-muted small">{{ t.created_at|date:"d M Y" }}</div></div>
+          <div class="text-success">+{{ t.amount|floatformat:2 }}</div>
+        </div>
+      {% empty %}
+        <p class="sb-muted mb-0">Nothing received yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

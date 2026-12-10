@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Open an account &middot; SecureBank{% endblock %}
+{% block content %}
+<div class="sb-auth" style="max-width:34rem">
+  <div class="sb-card">
+    <h1 class="h4 mb-1">Open a SecureBank account</h1>
+    <p class="sb-muted mb-4">It takes about a minute. Your account starts with a fictional opening balance for this demo.</p>
+    {% if error %}<div class="alert alert-danger py-2">{{ error }}</div>{% endif %}
+    <form method="post" class="sb-form">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6"><label for="full_name">Full name</label>
+          <input class="form-control" id="full_name" name="full_name" required></div>
+        <div class="col-md-6"><label for="username">Username</label>
+          <input class="form-control" id="username" name="username" required></div>
+        <div class="col-md-6"><label for="email">E-mail</label>
+          <input class="form-control" type="email" id="email" name="email" required></div>
+        <div class="col-md-6"><label for="phone">Mobile number</label>
+          <input class="form-control" id="phone" name="phone" required></div>
+        <div class="col-md-6"><label for="national_id">National ID</label>
+          <input class="form-control" id="national_id" name="national_id"></div>
+        <div class="col-md-6"><label for="address">Address</label>
+          <input class="form-control" id="address" name="address"></div>
+        <div class="col-md-6"><label for="password1">Password</label>
+          <input class="form-control" type="password" id="password1" name="password1" required></div>
+        <div class="col-md-6"><label for="password2">Repeat password</label>
+          <input class="form-control" type="password" id="password2" name="password2" required></div>
+        <div class="col-md-6"><label for="security_question">Security question</label>
+          <input class="form-control" id="security_question" name="security_question" value="What is your favourite colour?" required></div>
+        <div class="col-md-6"><label for="security_answer">Security answer</label>
+          <input class="form-control" id="security_answer" name="security_answer" required></div>
+      </div>
+      <button class="btn btn-sb w-100 mt-4" type="submit">Create my account</button>
+    </form>
+    <p class="small sb-muted mt-3 mb-0">Already a customer? <a href="/login/">Sign in</a>.</p>
+  </div>
+</div>
+{% endblock %}

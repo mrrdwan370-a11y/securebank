@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}New transfer &middot; SecureBank{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">New transfer</h1>
+{% if error %}<div class="alert alert-danger py-2">{{ error }}</div>{% endif %}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="sb-card">
+      {% if receipt %}
+      <div class="receipt">
+        <div class="text-uppercase small sb-muted mb-1">Transfer complete</div>
+        <div class="sb-stat mb-1">{{ receipt.amount|floatformat:2 }} EGP</div>
+        <div class="mb-3">to <strong>{{ receipt.destination_label }}</strong></div>
+        <div class="row small sb-muted">
+          <div class="col-6">Reference</div><div class="col-6 text-end">{{ receipt.reference }}</div>
+          <div class="col-6">Date</div><div class="col-6 text-end">{{ receipt.created_at|date:"d M Y H:i" }}</div>
+          <div class="col-6">Balance after</div><div class="col-6 text-end">{{ receipt.balance_after|floatformat:2 }} EGP</div>
+        </div>
+      </div>
+      <a class="btn btn-sb mt-3" href="/dashboard/">Back to dashboard</a>
+      {% else %}
+      <form method="post" class="sb-form">
+        {% csrf_token %}
+        <div class="mb-3"><label for="from_account">From account</label>
+          <select class="form-select" id="from_account" name="from_account">
+            {% for account in accounts %}
+              <option value="{{ account.id }}">{{ account.get_account_type_display }} {{ account.account_number }} &middot; {{ account.balance|floatformat:2 }} EGP</option>
+            {% endfor %}
+          </select></div>
+        <div class="mb-3"><label for="to_account_number">To account number</label>
+          <input class="form-control" id="to_account_number" name="to_account_number" placeholder="10 digit SecureBank account" required></div>
+        <div class="mb-3"><label for="amount">Amount (EGP)</label>
+          <input class="form-control" id="amount" name="amount" placeholder="250.00" required></div>
+        <div class="mb-3"><label for="description">Description</label>
+          <input class="form-control" id="description" name="description" placeholder="Rent, groceries, ..."></div>
+        <button class="btn btn-sb w-100" type="submit">Send transfer</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="sb-card">
+      <div class="sb-section-title">Before you send</div>
+      <ul class="sb-muted small mb-0">
+        <li>Transfers between SecureBank accounts arrive immediately.</li>
+        <li>Check the account number twice: money sent to a wrong number cannot be recalled.</li>
+        <li>Your reference number is the proof of payment.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

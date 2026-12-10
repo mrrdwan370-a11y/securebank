@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Accounts &middot; Admin console{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Accounts</h1><a class="small" href="/manage/">&larr; Overview</a>
+</div>
+<div class="sb-card">
+  <table class="table align-middle mb-0">
+    <thead><tr><th>Account</th><th>Holder</th><th>Type</th><th class="text-end">Balance (EGP)</th><th>Status</th><th>Opened</th></tr></thead>
+    <tbody>{% for a in accounts %}
+      <tr><td>{{ a.account_number }}</td><td>{{ a.user.display_name }}</td><td>{{ a.get_account_type_display }}</td>
+      <td class="text-end">{{ a.balance|floatformat:2 }}</td>
+      <td><span class="badge badge-sb">{{ a.status }}</span></td>
+      <td class="sb-muted small">{{ a.opened_at|date:"d M Y" }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

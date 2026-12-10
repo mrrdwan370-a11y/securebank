@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ tx.reference }} &middot; SecureBank{% endblock %}
+{% block content %}
+<a class="small" href="/transactions/">&larr; All transactions</a>
+<h1 class="h4 mt-2 mb-3">Transfer {{ tx.reference }}</h1>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="sb-card">
+      <div class="sb-stat mb-3">{{ tx.amount|floatformat:2 }} EGP</div>
+      <table class="table table-sm mb-0">
+        <tr><th>Status</th><td><span class="badge badge-sb">{{ tx.status }}</span></td></tr>
+        <tr><th>From account</th><td>{{ tx.source_account.account_number }}</td></tr>
+        <tr><th>Account holder</th><td>{{ tx.source_account.user.display_name }}</td></tr>
+        <tr><th>To</th><td>{{ tx.destination_label }}</td></tr>
+        <tr><th>Description</th><td>{{ tx.description|default:"-" }}</td></tr>
+        <tr><th>Date</th><td>{{ tx.created_at|date:"d M Y H:i" }}</td></tr>
+        <tr><th>Balance after</th><td>{{ tx.balance_after|floatformat:2 }} EGP</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

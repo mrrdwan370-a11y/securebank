@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}SecureBank &middot; Online banking{% endblock %}
+{% block content %}
+<section class="sb-hero mb-4">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <div class="text-uppercase mb-2" style="letter-spacing:.16em;font-size:.75rem;color:#8fd9cf">Nile Delta Bank Group</div>
+      <h1>Banking that stays out of your way.</h1>
+      <p class="mt-3">Open an account in a minute, move money between accounts, and see every transaction in one place. This is the SecureBank portal used by our retail customers.</p>
+      <div class="mt-4 d-flex gap-2">
+        <a class="btn btn-sb-teal px-4" href="/register/">Open an account</a>
+        <a class="btn btn-outline-light px-4" href="/login/">Sign in</a>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="sb-card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#fff">
+        <div class="label sb-muted mb-2" style="color:#9fb4cd">Why customers pick us</div>
+        <div class="sb-feature"><span class="dot">1</span><div><strong>Instant transfers</strong><br><span class="sb-muted" style="color:#cbd7e6">Send money to any SecureBank account in seconds.</span></div></div>
+        <div class="sb-feature"><span class="dot">2</span><div><strong>Full history</strong><br><span class="sb-muted" style="color:#cbd7e6">Search your transactions by reference or description.</span></div></div>
+        <div class="sb-feature"><span class="dot">3</span><div><strong>Human support</strong><br><span class="sb-muted" style="color:#cbd7e6">Our branch team sees the same records you do.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3">
+  <div class="col-md-4"><div class="sb-card">
+    <div class="sb-section-title">Current accounts</div>
+    <p class="sb-muted mb-0">A day-to-day account with a debit card and instant transfers to any SecureBank customer.</p>
+  </div></div>
+  <div class="col-md-4"><div class="sb-card">
+    <div class="sb-section-title">Savings</div>
+    <p class="sb-muted mb-0">Set money aside and watch it grow. Open a savings account from your dashboard in one click.</p>
+  </div></div>
+  <div class="col-md-4"><div class="sb-card">
+    <div class="sb-section-title">Business banking</div>
+    <p class="sb-muted mb-0">Multi-user access, bulk transfers and an audit trail for every action your team takes.</p>
+  </div></div>
+</div>
+{% endblock %}
