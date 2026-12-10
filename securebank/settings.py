@@ -57,6 +57,16 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
+# When the app runs on Render, Render tells the process its public hostname.
+# Trust it for host-header validation and CSRF without hard-coding a domain.
+_RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if _RENDER_HOST:
+    if _RENDER_HOST not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_RENDER_HOST)
+    _render_origin = f"https://{_RENDER_HOST}"
+    if _render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_render_origin)
+
 HTTPS = os.environ.get("SECUREBANK_HTTPS", "0") == "1"
 
 INSTALLED_APPS = [
@@ -72,6 +82,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -127,6 +138,13 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Serve collected static files from the app process (no separate web server),
+# with hashed file names so caches stay correct across deploys.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

@@ -1,0 +1,19 @@
+# Render blueprint for the hardened SecureBank build.
+# The vulnerable build (tag v1-vulnerable) is deliberately never deployed.
+services:
+  - type: web
+    name: securebank
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && python manage.py seed_demo && gunicorn securebank.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
+      - key: SECUREBANK_SECRET_KEY
+        generateValue: true
+      - key: SECUREBANK_DEBUG
+        value: "0"
+      - key: SECUREBANK_HTTPS
+        value: "1"
