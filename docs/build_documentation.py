@@ -327,7 +327,7 @@ contents = [
     "6. The attacks carried out in practice, and the scan before securing (requirement 6)",
     "7. The mitigations we chose and how we applied them (requirement 7)",
     "8. Retesting: the same attacks against the secured application",
-    "9. Source code, deployment and the recorded demonstration",
+    "9. Source code, running the build and the recorded demonstration",
     "10. What the team learned",
     "Appendix A - Commands used during the assessment",
     "Appendix B - Index of the evidence files",
@@ -1015,7 +1015,7 @@ sessionid: secure=True httponly=True samesite=Lax""")
 page_break(doc)
 
 # ------------------------------------------------------------------ 9
-h1(doc, "9. Source code, deployment and the recorded demonstration")
+h1(doc, "9. Source code, running the build and the recorded demonstration")
 h2(doc, "9.1 Source code")
 para(doc, f"The complete source code is on GitHub: {GITHUB_URL}")
 para(doc, "The history is part of the evidence. Two tags mark the two states of the application:")
