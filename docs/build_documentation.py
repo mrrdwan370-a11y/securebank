@@ -30,8 +30,8 @@ NAVY = RGBColor(0x0F, 0x27, 0x44)
 TEAL = RGBColor(0x0C, 0x6F, 0x63)
 GREY = RGBColor(0x64, 0x74, 0x8B)
 
-GITHUB_URL = "[ GITHUB LINK - paste the repository URL after the first push ]"
-DEMO_URL = "[ LIVE DEMO URL - paste after the deployment ]"
+GITHUB_URL = "https://github.com/mrrdwan370-a11y/securebank"
+DEMO_URL = None
 VIDEO_URL = "[ PASTE THE DRIVE LINK OF THE RECORDED DEMONSTRATION HERE ]"
 
 
@@ -308,7 +308,7 @@ for number, name, role in team_rows:
 doc.add_paragraph()
 para(doc, "Course: Cybersecurity Basics      Academic year: 2026/2027      Submission date: "
           f"{date.today().strftime('%d %B %Y')}", size=9, color=GREY, align=WD_ALIGN_PARAGRAPH.CENTER)
-para(doc, f"Source code: {GITHUB_URL}      Live hardened demo: {DEMO_URL}",
+para(doc, f"Source code: {GITHUB_URL}      No hosted demo: the hardened build runs locally (section 9.2)",
      size=9, color=GREY, align=WD_ALIGN_PARAGRAPH.CENTER)
 para(doc, "All balances in this application are fictional. The portal was attacked only on our own "
           "machine, as the project rules require.", size=9, italic=True, color=GREY,
@@ -823,7 +823,7 @@ table(doc, ["Asset", "Mitigation strategy", "Where it is applied"], [
     ("A7 Personal data", "Profile updates are trimmed and length-limited, error pages no longer show internals, and the admin console is the only place that lists all customers", "accounts/views.py, settings.DEBUG=False"),
     ("A8 Database", "No SQL is built from strings: the ORM with parameterised queries everywhere; the vulnerable raw queries were removed", "accounts/views.py, banking/views.py"),
     ("A9 Source code and secrets", "The secret key comes from the environment or a private 0600 file that is not committed; .gitignore excludes it; the repository history shows the fix", "settings._secret_key(), .gitignore"),
-    ("A10 Server and HTTP surface", "CSP, nosniff, frame DENY, referrer policy, permissions policy, HSTS and HTTPS redirect when deployed, and the Server banner is replaced", "securebank/middleware.py, settings.py"),
+    ("A10 Server and HTTP surface", "CSP, nosniff, frame DENY, referrer policy, permissions policy, HSTS and HTTPS redirect when deployed, and the Server banner no longer reveals the framework version", "securebank/middleware.py, settings.py"),
     ("A11 Forms", "CSRF tokens on every form, server-side validation of every field, and the same input can no longer reach the database unescaped", "templates, banking/views.py, accounts/views.py"),
 ], widths=[3.4, 8.6, 4.5], font_size=8)
 
@@ -889,7 +889,7 @@ if remaining:
 h3(doc, "Sessions and cookies")
 code(doc, """SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_SECURE = HTTPS            # true in the deployed HTTPS configuration
+SESSION_COOKIE_SECURE = HTTPS            # true when SECUREBANK_HTTPS=1
 SESSION_COOKIE_AGE = 60 * 60
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
@@ -1026,15 +1026,33 @@ table(doc, ["Tag", "What it contains"], [
 para(doc, "The repository also contains docs/evidence with the ZAP reports, the sqlmap logs and the manual "
           "test records, and docs/ with this document and the presentation.")
 
-h2(doc, "9.2 The live demo")
+h2(doc, "9.2 Running the hardened build (no hosted demo)")
 para(doc,
-     f"The secured build is deployed at {DEMO_URL}. Only the hardened build is published: the vulnerable "
-     "build exists in the repository history and on our own machine for the evidence, and it is never "
-     "exposed to the internet. That is a rule I will not bend, because a bank portal with a known SQL "
-     "injection is not a demo, it is an incident.")
+     "No public demo of the portal is published. We tried three free hosting routes and none of them was "
+     "usable without a paid account or a card on file: Render asks for a credit card on the account before "
+     "it will create any service, even on its free instance type; Hugging Face marks Docker Spaces as paid "
+     "and disables the free CPU tier on our account; Railway reports that the free plan resource limit is "
+     "exceeded. We were not willing to put a card on a temporary course demo, so the code is delivered as a "
+     "public repository and the hardened build is run locally instead.")
 para(doc,
-     "The deployed instance runs with DEBUG off, a secret key generated on the server and kept out of the "
-     "repository, an explicit allowed-host list and HTTPS with the secure cookie flags enabled.")
+     "Only the hardened build is meant to be reachable by anyone else: the vulnerable build exists in the "
+     "repository history for the evidence, and it is never exposed to the internet. That is a rule I will "
+     "not bend, because a bank portal with a known SQL injection is not a demo, it is an incident.")
+para(doc, "To run the hardened build from the repository:", bold=True)
+code(doc, """$ git clone https://github.com/mrrdwan370-a11y/securebank
+$ cd securebank && git checkout v2-hardened
+$ python3 -m venv .venv && source .venv/bin/activate
+$ pip install -r requirements.txt
+$ python3 manage.py migrate
+$ python3 manage.py seed_demo
+$ python3 manage.py runserver 127.0.0.1:8000""")
+para(doc,
+     "The hardened build needs no environment variables for a local run: DEBUG is off unless "
+     "SECUREBANK_DEBUG=1 is set, and the signing key is generated into instance/secret_key with 0600 "
+     "permissions and never committed. Behind TLS, SECUREBANK_HTTPS=1 turns on the secure cookie flags, "
+     "HSTS and the SSL redirect, and python manage.py check --deploy reports no issues with it on. The same "
+     "repository carries a Dockerfile, a Procfile and a render.yaml so that the build can be deployed "
+     "unchanged on any container host once an account with hosting credit is available.")
 
 h2(doc, "9.3 The recorded demonstration")
 para(doc, f"Drive link of the recorded practical part: {VIDEO_URL}", bold=True)
@@ -1049,7 +1067,7 @@ numbered(doc, [
     "The OWASP ZAP scan of the first build and its High findings.",
     "The fixes: show the diff of the hardening commit (git show v2-hardened) for the login query, the transfer and the receipt check.",
     "The same attacks against the secured build: the receipt now returns 404, the transfer from another account is refused, the negative amount is refused, sqlmap finds nothing, the ZAP scan is clean.",
-    "The deployment: the live HTTPS URL, the secure cookie flags in the browser developer tools, and the lockout after five wrong passwords.",
+    "The HTTPS configuration: the secure cookie flags in the browser developer tools, and the lockout after five wrong passwords.",
 ])
 
 # ------------------------------------------------------------------ 10

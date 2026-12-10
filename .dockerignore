@@ -1,0 +1,6 @@
+db.sqlite3
+instance/
+staticfiles/
+__pycache__/
+*.pyc
+.env

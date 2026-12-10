@@ -398,17 +398,17 @@ footer(s, n)
 # ---------------------------------------------------------------- 13 deployment
 n += 1
 s = new_slide()
-header(s, "Source code and the live portal", "Only the hardened build is published")
+header(s, "Source code and running the portal", "Only the hardened build is published")
 bullets(s, Inches(0.7), Inches(1.8), Inches(6.2), Inches(3.6), [
     "GitHub repository with the full history:",
     "   tag v1-vulnerable - the build we attacked",
-    "   tag v2-hardened - the build we deployed",
+    "   tag v2-hardened - the hardened build after every fix",
     "docs/evidence contains the ZAP reports, the sqlmap logs and every manual test record.",
     "The vulnerable build is never exposed to the internet.",
 ], size=15)
 rect(s, Inches(7.2), Inches(1.8), Inches(5.5), Inches(3.4), LIGHT)
-textbox(s, Inches(7.5), Inches(2.0), Inches(5.0), Inches(0.5), "Live demo", size=17, bold=True)
-textbox(s, Inches(7.5), Inches(2.5), Inches(5.0), Inches(0.6), "[ paste the live demo URL here ]", size=14, color=TEAL)
+textbox(s, Inches(7.5), Inches(2.0), Inches(5.0), Inches(0.5), "No hosted demo", size=17, bold=True)
+textbox(s, Inches(7.5), Inches(2.5), Inches(5.4), Inches(0.6), "the hardened build runs locally in seven commands (section 9.2)", size=13, color=TEAL)
 bullets(s, Inches(7.5), Inches(3.1), Inches(5.0), Inches(2.0), [
     "DEBUG off, secret key on the server",
     "HTTPS with secure cookies",
