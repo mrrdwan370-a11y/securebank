@@ -2,16 +2,18 @@ from decimal import Decimal, InvalidOperation
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
-from django.db import connection
+from django.db import transaction
 from django.db.models import Q, Sum
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.csrf import csrf_exempt
 
 from accounts.views import client_ip
 
 from .models import AuditLog, BankAccount, LoginAttempt, Transaction
 
 staff_required = user_passes_test(lambda u: u.is_staff, login_url="/login/")
+
+MAX_TRANSFER = Decimal("1000000.00")
 
 
 @login_required
@@ -29,52 +31,74 @@ def dashboard(request):
 
 
 @login_required
-@csrf_exempt
 def transfer(request):
-    accounts = request.user.accounts.all()
+    accounts = request.user.accounts.filter(status="active")
     error = None
     receipt = None
     if request.method == "POST":
         from_id = request.POST.get("from_account", "")
-        to_number = request.POST.get("to_account_number", "").strip()
-        amount_raw = request.POST.get("amount", "0")
-        description = request.POST.get("description", "").strip()
+        to_number = request.POST.get("to_account_number", "").strip()[:20]
+        amount_raw = request.POST.get("amount", "").strip()
+        description = request.POST.get("description", "").strip()[:200]
 
-        # The account id comes from the browser and is trusted as-is.
-        source = BankAccount.objects.get(pk=from_id)
-        try:
-            amount = Decimal(amount_raw)
-        except InvalidOperation:
-            amount = Decimal("0")
-
-        if source.balance < amount:
-            error = "Insufficient balance for this transfer."
+        # The account id comes from the browser, so it is matched against the
+        # signed-in customer's own accounts before anything else happens.
+        source = accounts.filter(pk=from_id).first() if from_id.isdigit() else None
+        if source is None:
+            error = "Choose one of your own accounts."
         else:
-            # Balance is read, changed in Python and written back.
-            source.balance = source.balance - amount
-            source.save()
+            try:
+                amount = Decimal(amount_raw)
+            except (InvalidOperation, ValueError):
+                amount = None
+            if amount is None:
+                error = "Enter a valid amount."
+            elif amount <= 0:
+                error = "Enter an amount greater than zero."
+            elif amount.as_tuple().exponent < -2:
+                error = "Use at most two decimal places."
+            elif amount > MAX_TRANSFER:
+                error = "The maximum single transfer is 1,000,000.00 EGP."
+            elif not to_number:
+                error = "Enter the destination account number."
 
-            destination = BankAccount.objects.filter(account_number=to_number).first()
-            if destination is not None:
-                destination.balance = destination.balance + amount
-                destination.save()
-
-            receipt = Transaction.objects.create(
-                source_account=source,
-                destination_account=destination,
-                destination_label=to_number,
-                amount=amount,
-                description=description,
-                balance_after=source.balance,
-            )
-            AuditLog.objects.create(
-                user=request.user,
-                actor_label=request.user.username,
-                action="transfer.sent",
-                target=to_number,
-                ip_address=client_ip(request),
-                detail=f"{amount} EGP from {source.account_number}",
-            )
+        if error is None:
+            # One database transaction: either both balances move and the
+            # receipt is written, or nothing changes at all.
+            with transaction.atomic():
+                source = BankAccount.objects.select_for_update().get(pk=source.pk)
+                destination = (
+                    BankAccount.objects.select_for_update()
+                    .filter(account_number=to_number, status="active")
+                    .first()
+                )
+                if destination is None:
+                    error = "No active SecureBank account has that number."
+                elif destination.pk == source.pk:
+                    error = "Choose a different destination account."
+                elif source.balance < amount:
+                    error = "Insufficient balance for this transfer."
+                else:
+                    source.balance = source.balance - amount
+                    source.save(update_fields=["balance"])
+                    destination.balance = destination.balance + amount
+                    destination.save(update_fields=["balance"])
+                    receipt = Transaction.objects.create(
+                        source_account=source,
+                        destination_account=destination,
+                        destination_label=destination.account_number,
+                        amount=amount,
+                        description=description,
+                        balance_after=source.balance,
+                    )
+                    AuditLog.objects.create(
+                        user=request.user,
+                        actor_label=request.user.username,
+                        action="transfer.sent",
+                        target=destination.account_number,
+                        ip_address=client_ip(request),
+                        detail=f"{amount} EGP from {source.account_number}",
+                    )
     return render(
         request,
         "banking/transfer.html",
@@ -84,29 +108,33 @@ def transfer(request):
 
 @login_required
 def transactions(request):
-    q = request.GET.get("q", "").strip()
-    to = request.GET.get("to", "").strip()
-    account_ids = [a.id for a in request.user.accounts.all()]
-    id_list = ",".join(str(i) for i in account_ids) or "0"
-    clauses = ["t.source_account_id IN (" + id_list + ")"]
+    q = request.GET.get("q", "").strip()[:100]
+    to = request.GET.get("to", "").strip()[:20]
+    queryset = Transaction.objects.filter(
+        Q(source_account__user=request.user) | Q(destination_account__user=request.user)
+    ).distinct()
     if q:
-        clauses.append("t.description LIKE '%" + q + "%'")
+        queryset = queryset.filter(Q(description__icontains=q) | Q(reference__icontains=q))
     if to:
-        clauses.append("t.destination_label LIKE '%" + to + "%'")
-    sql = (
-        "SELECT t.id, t.reference, t.destination_label, t.amount, t.created_at, t.description "
-        "FROM banking_transaction t WHERE " + " AND ".join(clauses) + " ORDER BY t.created_at DESC"
-    )
-    with connection.cursor() as cursor:
-        cursor.execute(sql)
-        rows = cursor.fetchall()
+        queryset = queryset.filter(destination_label__icontains=to)
+    rows = [
+        (t.id, t.reference, t.destination_label, t.amount, t.created_at, t.description)
+        for t in queryset.order_by("-created_at")[:100]
+    ]
     return render(request, "banking/transactions.html", {"rows": rows, "q": q, "to": to})
 
 
 @login_required
 def transaction_detail(request, pk):
-    # Any signed-in user can open any transaction id.
-    tx = get_object_or_404(Transaction, pk=pk)
+    tx = get_object_or_404(
+        Transaction.objects.select_related("source_account__user", "destination_account"), pk=pk
+    )
+    owns = tx.source_account.user_id == request.user.id or (
+        tx.destination_account is not None and tx.destination_account.user_id == request.user.id
+    )
+    if not owns and not request.user.is_staff:
+        # 404 rather than 403: do not confirm that the receipt exists.
+        raise Http404("Transaction not found")
     return render(request, "banking/transaction_detail.html", {"tx": tx})
 
 
@@ -134,10 +162,13 @@ def manage_dashboard(request):
 def manage_customers(request):
     customers = request.user.__class__.objects.filter(is_staff=False).order_by("-date_joined")
     if request.method == "POST":
-        user_id = request.POST.get("user_id")
-        customer = get_object_or_404(request.user.__class__, pk=user_id)
+        user_id = request.POST.get("user_id", "")
+        customer = get_object_or_404(request.user.__class__, pk=user_id) if user_id.isdigit() else None
+        if customer is None or customer.is_staff:
+            messages.error(request, "That customer could not be found.")
+            return redirect("/manage/customers/")
         customer.is_active = not customer.is_active
-        customer.save()
+        customer.save(update_fields=["is_active"])
         AuditLog.objects.create(
             user=request.user,
             actor_label=request.user.username,
@@ -146,7 +177,9 @@ def manage_customers(request):
             ip_address=client_ip(request),
             detail="active" if customer.is_active else "disabled",
         )
-        messages.success(request, f"{customer.username} is now {'active' if customer.is_active else 'disabled'}.")
+        messages.success(
+            request, f"{customer.username} is now {'active' if customer.is_active else 'disabled'}."
+        )
         return redirect("/manage/customers/")
     return render(request, "manage/customers.html", {"customers": customers})
 
@@ -169,17 +202,11 @@ def manage_transfers(request):
 @staff_required
 def manage_security(request):
     failed = LoginAttempt.objects.filter(success=False)[:50]
-    suspicious = (
-        LoginAttempt.objects.filter(success=False)
-        .values("ip_address", "username_attempted")
-        .order_by()
-    )
     grouped = {}
-    for row in suspicious:
-        key = row["ip_address"]
-        grouped.setdefault(key, {"count": 0, "usernames": set()})
-        grouped[key]["count"] += 1
-        grouped[key]["usernames"].add(row["username_attempted"])
+    for row in LoginAttempt.objects.filter(success=False).values("ip_address", "username_attempted"):
+        entry = grouped.setdefault(row["ip_address"], {"count": 0, "usernames": set()})
+        entry["count"] += 1
+        entry["usernames"].add(row["username_attempted"])
     audits = AuditLog.objects.all()[:50]
     return render(
         request,

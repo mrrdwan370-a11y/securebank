@@ -94,3 +94,10 @@ body {
   background: #fbfdff;
 }
 .sb-search { max-width: 22rem; }
+
+.sb-eyebrow { letter-spacing: .16em; font-size: .75rem; color: #8fd9cf; text-transform: uppercase; }
+.sb-hero-panel { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.15); color: #fff; }
+.sb-hero-label { color: #9fb4cd; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.sb-hero-text { color: #cbd7e6; }
+.sb-amount-unit { font-size: 1rem; }
+.sb-auth-wide { max-width: 34rem; }

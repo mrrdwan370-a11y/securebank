@@ -41,7 +41,7 @@ class Command(BaseCommand):
                 address=address,
                 national_id="2900101120" + str(User.objects.count()).zfill(5),
                 security_question="What is your favourite colour?",
-                security_answer="blue",
+                security_answer=make_password("blue"),
                 password=make_password("Passw0rd!"),
             )
             accounts[username] = BankAccount.objects.create(
