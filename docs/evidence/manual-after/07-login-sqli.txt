@@ -1,0 +1,2 @@
+POST /login/ username=nosuchuser -> Invalid username or password.
+POST /login/ username=' OR '1'='1' --  -> Invalid username or password.

@@ -1,0 +1,17 @@
+Settings with SECUREBANK_HTTPS=1
+  SESSION_COOKIE_SECURE = True
+  CSRF_COOKIE_SECURE = True
+  SESSION_COOKIE_HTTPONLY = True
+  SESSION_COOKIE_SAMESITE = Lax
+  SECURE_SSL_REDIRECT = True
+  SECURE_HSTS_SECONDS = 31536000
+  SECURE_CONTENT_TYPE_NOSNIFF = True
+  X_FRAME_OPTIONS = DENY
+  SECURE_REFERRER_POLICY = same-origin
+
+GET /login/ over HTTPS - cookie attributes Django emitted:
+  csrftoken: secure=True httponly=True samesite=Lax path=/
+
+POST /login/ over HTTPS - status 302, redirect /dashboard/
+  csrftoken: secure=True httponly=True samesite=Lax max-age=31449600
+  sessionid: secure=True httponly=True samesite=Lax max-age=

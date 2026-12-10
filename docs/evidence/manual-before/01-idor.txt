@@ -1,0 +1,9 @@
+GET /transactions/<id>/ while signed in as omar (transaction ids 1..11)
+
+id=1 status=200 reference=TRX35810DABFFA0 source holder=Omar Radwan own
+id=2 status=200 reference=TRX7708BE374F13 source holder=Sara Adel own
+id=3 status=200 reference=TRX49C48C591695 source holder=Karim Fouad own
+id=4 status=200 reference=TRX51D583BBF17B source holder=Omar Radwan own
+id=5 status=200 reference=TRXC8B732015C6F source holder=Sara Adel FOREIGN
+
+Session cookies used: {'csrftoken': 'Y9GMdK8NSma0MstUGEuLuttgAuXNt7uR', 'sessionid': '79e42il4excr6z115x0t35qajwtvb3ja'}

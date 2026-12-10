@@ -1,0 +1,4 @@
+20 wrong-password logins for karim in 2.8s
+status codes: [200]
+distinct error messages: ['Invalid username or password.', 'Too many failed sign-in attempts. This account is locked for 15 more minute(s).']
+page mentions a lockout: True

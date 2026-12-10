@@ -1,0 +1,57 @@
+[
+  {
+    "test": "Broken access control (IDOR) on transaction detail",
+    "verdict": "VULNERABLE",
+    "detail": "Signed in as omar, opened 1 transactions belonging to other customers, for example id=5 (Sara Adel)."
+  },
+  {
+    "test": "Transfer from another customer's account (missing server-side ownership check)",
+    "verdict": "VULNERABLE",
+    "detail": "Posting sara's account id as omar moved 1.00 EGP out of sara's account."
+  },
+  {
+    "test": "Business logic: negative transfer amount",
+    "verdict": "VULNERABLE",
+    "detail": "A transfer of -500.00 credited omar 500.00 EGP instead of being rejected."
+  },
+  {
+    "test": "Business logic: transfer to an account number that does not exist",
+    "verdict": "VULNERABLE",
+    "detail": "25.00 EGP left omar's account with no destination account, so the money disappears."
+  },
+  {
+    "test": "Cross-site request forgery on the transfer form",
+    "verdict": "VULNERABLE",
+    "detail": "A transfer posted without any CSRF token was executed (balance 11750.5 -> 11747.5, status 200)."
+  },
+  {
+    "test": "Brute force against the login form (no rate limit or lockout)",
+    "verdict": "VULNERABLE",
+    "detail": "All 20 wrong-password attempts were processed in 7.8s with no lockout, throttling or CAPTCHA (status codes [200])."
+  },
+  {
+    "test": "SQL injection in the login form (boolean oracle and user enumeration)",
+    "verdict": "VULNERABLE",
+    "detail": "The injected username changes the SQL result: 'No account found with that username.' becomes 'Incorrect password for that account.', which is a boolean oracle an attacker can use to enumerate accounts and inject further queries."
+  },
+  {
+    "test": "Password change without re-authentication",
+    "verdict": "VULNERABLE",
+    "detail": "A signed-in session could set a new password without knowing the old one, so a stolen session cookie is enough to take the account over."
+  },
+  {
+    "test": "Sign-out does not invalidate the session on the server",
+    "verdict": "VULNERABLE",
+    "detail": "After signing out, the old session cookie still opened /dashboard/, so a stolen cookie stays valid."
+  },
+  {
+    "test": "Session cookie flags",
+    "verdict": "VULNERABLE",
+    "detail": "HttpOnly=False, Secure=False, SameSite present=True on the session cookie. Raw headers are in 10-session-cookie.txt."
+  },
+  {
+    "test": "Verbose debug error page",
+    "verdict": "VULNERABLE",
+    "detail": "An invalid search returned status 500 and a full Django debug page with source code, SQL and settings."
+  }
+]

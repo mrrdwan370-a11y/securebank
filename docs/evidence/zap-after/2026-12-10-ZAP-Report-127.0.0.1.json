@@ -1,0 +1,411 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Thu, 10 Dec 2026 22:39:36",
+	"created": "2026-12-10T20:39:36.055422463Z",
+	"insights":[
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.error",
+			"description": "ZAP errors logged - see the zap.log file for details",
+			"statistic": "3"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8001",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "84"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8001",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "http://127.0.0.1:8001",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8001",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8001",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "84"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8001",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "15"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://127.0.0.1:8001",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "26"
+		},
+		{
+			"level": "Info",
+			"reason": "Exceeded Low",
+			"site": "http://127.0.0.1:8001",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "10"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://127.0.0.1:8001",
+			"@host": "127.0.0.1",
+			"@port": "8001",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10058",
+					"alertRef": "10058",
+					"alert": "GET for POST",
+					"name": "GET for POST",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A request that was originally observed as a POST was also accepted as a GET. This issue does not represent a security weakness unto itself, however, it may facilitate simplification of other attacks. For example if the original POST is subject to Cross-Site Scripting (XSS), then this finding may indicate that a simplified (GET based) XSS may also be possible.</p>",
+					"instances":[ 
+						{
+							"id": "18",
+							"uri": "http://127.0.0.1:8001/change-password/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/change-password\/ (confirm_password,csrfmiddlewaretoken,current_password,new_password)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "GET http://127.0.0.1:8001/change-password/?confirm_password=ZAP&csrfmiddlewaretoken=gA9ttWx4cIKxKDVjWL5bnRjDQQLKvNNZYiuNabKlbJcGM2YDYZAQ4NN4hJudYFY9&current_password=ZAP&new_password=ZAP HTTP/1.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://127.0.0.1:8001/profile/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/profile\/ (address,csrfmiddlewaretoken,email,full_name,phone)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "GET http://127.0.0.1:8001/profile/?address=688%20Zaproxy%20Ridge&csrfmiddlewaretoken=yqLudsvaQ8rx9KS9IN8td0AhhmJqAMIgg86OUHIrP9TGb9VtK1D8UW4IIfsT3ETq&email=zaproxy@example.com&full_name=Omar%20Radwan&phone=9999999999 HTTP/1.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://127.0.0.1:8001/register/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/register\/ (address,csrfmiddlewaretoken,email,full_name,national_id,password1,password2,phone,security_answer,security_question,username)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "GET http://127.0.0.1:8001/register/?address=688%20Zaproxy%20Ridge&csrfmiddlewaretoken=2phAl9XmbOUv24BjpqZd14zRxvEKYLsnK7CU2oaDaPmE4tEDrEuSI03iYondrDDx&email=zaproxy@example.com&full_name=ZAP&national_id=ZAP&password1=ZAP&password2=ZAP&phone=9999999999&security_answer=ZAP&security_question=What%20is%20your%20favourite%20colour?&username=ZAP HTTP/1.1",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://127.0.0.1:8001/transfer/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/transfer\/ (amount,csrfmiddlewaretoken,description,from_account,to_account_number)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "GET http://127.0.0.1:8001/transfer/?amount=3&csrfmiddlewaretoken=rTO730Rb0X0oSC6725DCx8nje7B0iU189B9rKf4sZYsxU19r4j8he4RKF0ktLMci&description=Zaproxy%20alias%20impedit%20expedita%20quisquam%20pariatur%20exercitationem.%20Nemo%20rerum%20eveniet%20dolores%20rem%20quia%20dignissimos.&from_account=1&to_account_number=ZAP HTTP/1.1",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Ensure that only POST is accepted where POST is expected.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "16",
+					"wascid": "20",
+					"sourceid": "5585"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "5",
+							"uri": "http://127.0.0.1:8001/change-password/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/change-password\/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "2",
+							"uri": "http://127.0.0.1:8001/profile/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/profile\/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "3",
+							"uri": "http://127.0.0.1:8001/register/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/register\/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "1",
+							"uri": "http://127.0.0.1:8001/transfer/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/transfer\/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "17",
+							"uri": "http://127.0.0.1:8001/change-password/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/change-password\/ ()(confirm_password,csrfmiddlewaretoken,current_password,new_password)",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "10",
+							"uri": "http://127.0.0.1:8001/profile/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/profile\/ ()(address,csrfmiddlewaretoken,email,full_name,phone)",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "16",
+							"uri": "http://127.0.0.1:8001/register/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/register\/ ()(address,csrfmiddlewaretoken,email,full_name,national_id,password1,password2,phone,security_answer,security_question,username)",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "4",
+							"uri": "http://127.0.0.1:8001/transfer/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/transfer\/ ()(amount,csrfmiddlewaretoken,description,from_account,to_account_number)",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						},
+						{
+							"id": "0",
+							"uri": "http://127.0.0.1:8001/change-password/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/change-password\/ ()(confirm_password,csrfmiddlewaretoken,current_password,new_password)",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "csrftoken",
+							"otherinfo": "cookie:csrftoken"
+						}
+					],
+					"count": "9",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:csrftoken</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "49"
+				},
+				{
+					"pluginid": "10104",
+					"alertRef": "10104",
+					"alert": "User Agent Fuzzer",
+					"name": "User Agent Fuzzer",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>Check for differences in response based on fuzzed User Agent (eg. mobile sites, access as a Search Engine Crawler). Compares the response statuscode and the hashcode of the response body with the original response.</p>",
+					"instances":[ 
+						{
+							"id": "24",
+							"uri": "http://127.0.0.1:8001/transfer/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/transfer\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://127.0.0.1:8001/transfer/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/transfer\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://127.0.0.1:8001/transfer/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/transfer\/",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "3",
+					"systemic": true,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/projects/web-security-testing-guide</p>",
+					"cweid": "0",
+					"wascid": "0",
+					"sourceid": "5614"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "11",
+							"uri": "http://127.0.0.1:8001/transactions/?q=ZAP&to=ZAP",
+							"nodeName": "http:\/\/127.0.0.1:8001\/transactions\/ (q,to)",
+							"method": "GET",
+							"param": "q",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8001/transactions/?q=ZAP&to=ZAP\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nq=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "12",
+							"uri": "http://127.0.0.1:8001/transactions/?q=ZAP&to=ZAP",
+							"nodeName": "http:\/\/127.0.0.1:8001\/transactions\/ (q,to)",
+							"method": "GET",
+							"param": "to",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8001/transactions/?q=ZAP&to=ZAP\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nto=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "9",
+							"uri": "http://127.0.0.1:8001/profile/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/profile\/ ()(address,csrfmiddlewaretoken,email,full_name,phone)",
+							"method": "POST",
+							"param": "address",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8001/profile/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\naddress=688 Zaproxy Ridge\n\nThe user-controlled value was:\n688 zaproxy ridge"
+						},
+						{
+							"id": "7",
+							"uri": "http://127.0.0.1:8001/profile/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/profile\/ ()(address,csrfmiddlewaretoken,email,full_name,phone)",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8001/profile/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nemail=zaproxy@example.com\n\nThe user-controlled value was:\nzaproxy@example.com"
+						},
+						{
+							"id": "6",
+							"uri": "http://127.0.0.1:8001/profile/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/profile\/ ()(address,csrfmiddlewaretoken,email,full_name,phone)",
+							"method": "POST",
+							"param": "full_name",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8001/profile/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nfull_name=Omar Radwan\n\nThe user-controlled value was:\nomar radwan"
+						},
+						{
+							"id": "8",
+							"uri": "http://127.0.0.1:8001/profile/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/profile\/ ()(address,csrfmiddlewaretoken,email,full_name,phone)",
+							"method": "POST",
+							"param": "phone",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8001/profile/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nphone=9999999999\n\nThe user-controlled value was:\n9999999999"
+						},
+						{
+							"id": "15",
+							"uri": "http://127.0.0.1:8001/register/",
+							"nodeName": "http:\/\/127.0.0.1:8001\/register\/ ()(address,csrfmiddlewaretoken,email,full_name,national_id,password1,password2,phone,security_answer,security_question,username)",
+							"method": "POST",
+							"param": "security_question",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://127.0.0.1:8001/register/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nsecurity_question=What is your favourite colour?\n\nThe user-controlled value was:\nwhat is your favourite colour?"
+						}
+					],
+					"count": "7",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://127.0.0.1:8001/transactions/?q=ZAP&to=ZAP</p><p></p><p>appears to include user input in:</p><p>a(n) [input] tag [value] attribute</p><p></p><p>The user input found was:</p><p>q=ZAP</p><p></p><p>The user-controlled value was:</p><p>zap</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "57"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

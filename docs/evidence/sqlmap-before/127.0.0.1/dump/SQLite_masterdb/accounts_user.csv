@@ -1,0 +1,113 @@
+id,username,email,is_staff
+1,admin,admin@securebank.demo,1
+2,omar,zaproxy@example.com,0
+3,sara,sara@example.com,0
+4,karim,karim@example.com,0
+5,ZAP,zaproxy@example.com,0
+6,c:/Windows/system.ini,zaproxy@example.com,0
+7,../../../../../../../../../../../../../../../../Windows/system.ini,zaproxy@example.com,0
+8,c:\\Windows\\system.ini,zaproxy@example.com,0
+9,..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Windows\\system.ini,zaproxy@example.com,0
+10,/etc/passwd,zaproxy@example.com,0
+11,../../../../../../../../../../../../../../../../etc/passwd,zaproxy@example.com,0
+12,/,zaproxy@example.com,0
+13,../../../../../../../../../../../../../../../../,zaproxy@example.com,0
+14,c:/,zaproxy@example.com,0
+15,c:\\,zaproxy@example.com,0
+16,WEB-INF/web.xml,zaproxy@example.com,0
+17,WEB-INF\\web.xml,zaproxy@example.com,0
+18,/WEB-INF/web.xml,zaproxy@example.com,0
+19,\\WEB-INF\\web.xml,zaproxy@example.com,0
+20,thishouldnotexistandhopefullyitwillnot,zaproxy@example.com,0
+21,http://www.google.com/,zaproxy@example.com,0
+22,http://www.google.com:80/,zaproxy@example.com,0
+23,http://www.google.com,zaproxy@example.com,0
+24,http://www.google.com/search?q=ZAP,zaproxy@example.com,0
+25,http://www.google.com:80/search?q=ZAP,zaproxy@example.com,0
+26,www.google.com/,zaproxy@example.com,0
+27,www.google.com:80/,zaproxy@example.com,0
+28,www.google.com,zaproxy@example.com,0
+29,www.google.com/search?q=ZAP,zaproxy@example.com,0
+30,www.google.com:80/search?q=ZAP,zaproxy@example.com,0
+31,4423228782095480602.owasp.org,zaproxy@example.com,0
+32,https://4423228782095480602.owasp.org,zaproxy@example.com,0
+33,https://4423228782095480602.owasp.org,zaproxy@example.com,0
+34,5;URL='https://4423228782095480602.owasp.org',zaproxy@example.com,0
+35,URL='http://4423228782095480602.owasp.org',zaproxy@example.com,0
+36,https://4423228782095480602.owasp.org/?ZAP,zaproxy@example.com,0
+37,5;URL='https://4423228782095480602.owasp.org/?ZAP',zaproxy@example.com,0
+38,https://\\4423228782095480602.owasp.org,zaproxy@example.com,0
+39,http://\\4423228782095480602.owasp.org,zaproxy@example.com,0
+40,"<!--#EXEC cmd=""ls /""-->",zaproxy@example.com,0
+41,"""><!--#EXEC cmd=""ls /""--><",zaproxy@example.com,0
+42,"<!--#EXEC cmd=""dir \\""-->",zaproxy@example.com,0
+43,"""><!--#EXEC cmd=""dir \\""--><",zaproxy@example.com,0
+44,0W45pz4p,zaproxy@example.com,0
+45,zApPX11sS,zaproxy@example.com,0
+46,',zaproxy@example.com,0
+47,ZAP',zaproxy@example.com,0
+48,"""",zaproxy@example.com,0
+49,"ZAP""",zaproxy@example.com,0
+50,;,zaproxy@example.com,0
+51,ZAP;,zaproxy@example.com,0
+52,'(,zaproxy@example.com,0
+53,ZAP'(,zaproxy@example.com,0
+54,ZAP AND 1=1 --,zaproxy@example.com,0
+55,ZAP' AND '1'='1' --,zaproxy@example.com,0
+56,"ZAP"" AND ""1""=""1"" --",zaproxy@example.com,0
+57,ZAP AND 1=1,zaproxy@example.com,0
+58,ZAP' AND '1'='1,zaproxy@example.com,0
+59,"ZAP"" AND ""1""=""1",zaproxy@example.com,0
+60,ZAP UNION ALL select NULL --,zaproxy@example.com,0
+61,ZAP' UNION ALL select NULL --,zaproxy@example.com,0
+62,"ZAP"" UNION ALL select NULL --",zaproxy@example.com,0
+63,ZAP) UNION ALL select NULL --,zaproxy@example.com,0
+64,ZAP') UNION ALL select NULL --,zaproxy@example.com,0
+65,ZAP / sleep(15),zaproxy@example.com,0
+66,ZAP' / sleep(15) / ',zaproxy@example.com,0
+67,"ZAP"" / sleep(15) / """,zaproxy@example.com,0
+68,ZAP and 0 in (select sleep(15) ) --,zaproxy@example.com,0
+69,ZAP' and 0 in (select sleep(15) ) --,zaproxy@example.com,0
+70,"ZAP"" and 0 in (select sleep(15) ) --",zaproxy@example.com,0
+71,ZAP where 0 in (select sleep(15) ) --,zaproxy@example.com,0
+72,ZAP' where 0 in (select sleep(15) ) --,zaproxy@example.com,0
+73,"ZAP"" where 0 in (select sleep(15) ) --",zaproxy@example.com,0
+74,ZAP or 0 in (select sleep(15) ) --,zaproxy@example.com,0
+75,"; select ""java.lang.Thread.sleep""(15000) from INFORMATION_SCHEMA.SYSTEM_COLUMNS where TABLE_NAME = 'SYSTEM_COLUMNS' and COLUMN_NAME = 'TABLE_NAME' --",zaproxy@example.com,0
+76,"'; select ""java.lang.Thread.sleep""(15000) from INFORMATION_SCHEMA.SYSTEM_COLUMNS where TABLE_NAME = 'SYSTEM_COLUMNS' and COLUMN_NAME = 'TABLE_NAME' --",zaproxy@example.com,0
+77,"""; select ""java.lang.Thread.sleep""(15000) from INFORMATION_SCHEMA.SYSTEM_COLUMNS where TABLE_NAME = 'SYSTEM_COLUMNS' and COLUMN_NAME = 'TABLE_NAME' --",zaproxy@example.com,0
+78,"); select ""java.lang.Thread.sleep""(15000) from INFORMATION_SCHEMA.SYSTEM_COLUMNS where TABLE_NAME = 'SYSTEM_COLUMNS' and COLUMN_NAME = 'TABLE_NAME' --",zaproxy@example.com,0
+79,"""java.lang.Thread.sleep""(15000)",zaproxy@example.com,0
+80,"ZAP / ""java.lang.Thread.sleep""(15000)",zaproxy@example.com,0
+81,"ZAP' / ""java.lang.Thread.sleep""(15000) / '",zaproxy@example.com,0
+82,"ZAP"" / ""java.lang.Thread.sleep""(15000) / """,zaproxy@example.com,0
+83,"ZAP and exists ( select ""java.lang.Thread.sleep""(15000) from INFORMATION_SCHEMA.SYSTEM_COLUMNS where TABLE_NAME = 'SYSTEM_COLUMNS' and COLUMN_NAME = 'TABLE_NAME') --",zaproxy@example.com,0
+84,"ZAP' and exists ( select ""java.lang.Thread.sleep""(15000) from INFORMATION_SCHEMA.SYSTEM_COLUMNS where TABLE_NAME = 'SYSTEM_COLUMNS' and COLUMN_NAME = 'TABLE_NAME') --",zaproxy@example.com,0
+85,(DBMS_SESSION.SLEEP(15)),zaproxy@example.com,0
+86,ZAP / (DBMS_SESSION.SLEEP(15)),zaproxy@example.com,0
+87,ZAP' / (DBMS_SESSION.SLEEP(15)) / ',zaproxy@example.com,0
+88,"ZAP"" / (DBMS_SESSION.SLEEP(15)) / """,zaproxy@example.com,0
+89,ZAP and exists (DBMS_SESSION.SLEEP(15)) --,zaproxy@example.com,0
+90,case when cast(pg_sleep(15.0) as varchar) > '' then 0 else 1 end,zaproxy@example.com,0
+91,case when cast(pg_sleep(15.0) as varchar) > '' then 0 else 1 end --,zaproxy@example.com,0
+92,'case when cast(pg_sleep(15.0) as varchar) > '' then 0 else 1 end --,zaproxy@example.com,0
+93,"""case when cast(pg_sleep(15.0) as varchar) > '' then 0 else 1 end --",zaproxy@example.com,0
+94,ZAP / case when cast(pg_sleep(15.0) as varchar) > '' then 0 else 1 end,zaproxy@example.com,0
+95,ZAP WAITFOR DELAY '0:0:15' --,zaproxy@example.com,0
+96,ZAP' WAITFOR DELAY '0:0:15' --,zaproxy@example.com,0
+97,"ZAP"" WAITFOR DELAY '0:0:15' --",zaproxy@example.com,0
+98,ZAP) WAITFOR DELAY '0:0:15' --,zaproxy@example.com,0
+99,ZAP) ' WAITFOR DELAY '0:0:15' --,zaproxy@example.com,0
+100,"ZAP) "" WAITFOR DELAY '0:0:15' --",zaproxy@example.com,0
+101,ZAP)) WAITFOR DELAY '0:0:15' --,zaproxy@example.com,0
+102,ZAP)) ' WAITFOR DELAY '0:0:15' --,zaproxy@example.com,0
+103,"ZAP)) "" WAITFOR DELAY '0:0:15' --",zaproxy@example.com,0
+104,ZAP) WAITFOR DELAY '0:0:15' (,zaproxy@example.com,0
+105,""";print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110));$var=""",zaproxy@example.com,0
+106,';print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110));$var=',zaproxy@example.com,0
+107,${@print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110))},zaproxy@example.com,0
+108,${@print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110))}\\,zaproxy@example.com,0
+109,;print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110));,zaproxy@example.com,0
+110,"""+response.write(89,492*745,195)+""",zaproxy@example.com,0
+111,+response.write({0}*{1})+,zaproxy@example.com,0
+112,"response.write(89,492*745,195)",zaproxy@example.com,0

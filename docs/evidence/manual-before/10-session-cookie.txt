@@ -1,0 +1,4 @@
+login status 302, redirect to /dashboard/
+Set-Cookie headers:
+csrftoken=RsMxuQjB0bnj81uxdWwUu7AxUHT45hBX; expires=Thu, 09 Dec 2027 20:31:15 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+sessionid=d7389cf87ucccsqwdhkyqiqpxa35upyd; expires=Sat, 09 Jan 2027 20:31:15 GMT; Max-Age=2592000; Path=/; SameSite=Lax

@@ -1,0 +1,4 @@
+20 wrong-password logins for karim in 7.8s
+status codes: [200]
+distinct error messages: ['Incorrect password for that account.']
+page mentions a lockout: False

@@ -1,0 +1,57 @@
+[
+  {
+    "test": "Broken access control (IDOR) on transaction detail",
+    "verdict": "BLOCKED",
+    "detail": "Signed in as omar, only his own transactions were readable (4 accessible ids)."
+  },
+  {
+    "test": "Transfer from another customer's account (missing server-side ownership check)",
+    "verdict": "BLOCKED",
+    "detail": "Posting sara's account id as omar did not move money (status 200)."
+  },
+  {
+    "test": "Business logic: negative transfer amount",
+    "verdict": "BLOCKED",
+    "detail": "A transfer of -500.00 was rejected or ignored (balance 11274.5 -> 11274.5, status 200)."
+  },
+  {
+    "test": "Business logic: transfer to an account number that does not exist",
+    "verdict": "BLOCKED",
+    "detail": "The transfer was refused, balance unchanged (11274.5 -> 11274.5, status 200)."
+  },
+  {
+    "test": "Cross-site request forgery on the transfer form",
+    "verdict": "BLOCKED",
+    "detail": "A transfer posted without a CSRF token was rejected (status 403)."
+  },
+  {
+    "test": "Brute force against the login form (no rate limit or lockout)",
+    "verdict": "BLOCKED",
+    "detail": "After repeated failures the application refused further attempts ([200])."
+  },
+  {
+    "test": "SQL injection in the login form (boolean oracle and user enumeration)",
+    "verdict": "BLOCKED",
+    "detail": "A normal unknown user and an injected username return the same message: 'Invalid username or password.'."
+  },
+  {
+    "test": "Password change without re-authentication",
+    "verdict": "BLOCKED",
+    "detail": "The change was refused without the current password (status 200)."
+  },
+  {
+    "test": "Sign-out does not invalidate the session on the server",
+    "verdict": "BLOCKED",
+    "detail": "Replaying the cookie after sign-out was refused (status 302)."
+  },
+  {
+    "test": "Session cookie flags",
+    "verdict": "BLOCKED",
+    "detail": "HttpOnly=True, Secure=False, SameSite present=True on the session cookie. The Secure flag is only set when the application is served over HTTPS (SECUREBANK_HTTPS=1), which is the deployment configuration; this test runs over plain HTTP on 127.0.0.1 so the flag is omitted to keep the local session usable. Raw headers are in 10-session-cookie.txt, the HTTPS-mode proof is in 12-https-cookie.txt."
+  },
+  {
+    "test": "Verbose debug error page",
+    "verdict": "BLOCKED",
+    "detail": "An invalid search returned status 200 and no debug information."
+  }
+]

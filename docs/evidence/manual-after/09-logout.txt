@@ -1,0 +1,3 @@
+cookies before logout: ['csrftoken', 'sessionid']
+GET /logout/ then replay the same session cookie on /dashboard/
+replay status 302 (200 = still signed in, 302 = signed out)

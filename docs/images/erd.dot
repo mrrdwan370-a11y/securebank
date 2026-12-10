@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=10, bgcolor="white", pad=0.3];
+  node [shape=box, style="rounded,filled", fillcolor="#EAF1F8", color="#0F2744",
+        fontname="Helvetica", fontsize=11, margin=0.18];
+  edge [fontname="Helvetica", fontsize=9, color="#0C6F63"];
+
+  User [label="User\nid, username, password hash\nfull_name, email, phone, national_id\nis_staff, security_question"];
+  BankAccount [label="BankAccount\nid, account_number\naccount_type, balance, status"];
+  Transaction [label="Transaction\nid, reference, amount\ndescription, balance_after, created_at"];
+  LoginAttempt [label="LoginAttempt\nid, username_attempted\nip_address, success, created_at"];
+  AuditLog [label="AuditLog\nid, action, target\nip_address, created_at"];
+
+  User -> BankAccount [label="1 : N  owns"];
+  BankAccount -> Transaction [label="1 : N  sends"];
+  BankAccount -> Transaction [label="0..1 : N  receives"];
+  User -> LoginAttempt [style=dashed, label="attempts"];
+  User -> AuditLog [label="1 : N  acts"];
+}

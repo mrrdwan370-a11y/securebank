@@ -1,0 +1,4 @@
+POST /transfer/ as omar with from_account=2 (sara's account)
+response status 200
+sara balance 9030.0 -> 9030.0
+omar balance 11274.5 -> 11274.5

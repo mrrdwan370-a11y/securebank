@@ -1,0 +1,1 @@
+http://127.0.0.1:8001/transactions/?q=rent (GET)  # /home/sandbox/.local/bin/sqlmap -u http://127.0.0.1:8001/transactions/?q=rent --cookie=sessionid=4et01y31s0w9rx5y6bodd0l9gahz9ry3 --batch --dbms=sqlite --level=2 --risk=2 --output-dir=/downloads/evidence/sqlmap-after --flush-session

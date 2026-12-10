@@ -1,0 +1,3 @@
+POST /transfer/ with no csrfmiddlewaretoken field at all (a forged cross-site request)
+status 403
+omar balance 11274.5 -> 11274.5

@@ -1,0 +1,2602 @@
+[
+  {
+    "name": "GET for POST",
+    "risk": "Informational",
+    "confidence": "High",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "",
+    "evidence": "GET http://127.0.0.1:8001/change-password/?confirm_password=ZAP&csrfmiddlewaretoken=gA9ttWx4cIKxKDVjWL5bnRjDQQLKvNNZYiuNabKlbJcGM2YDYZAQ4NN4hJudYFY9&current_password=ZAP&new_password=ZAP HTTP/1.1",
+    "cwe": "16",
+    "solution": "Ensure that only POST is accepted where POST is expected."
+  },
+  {
+    "name": "GET for POST",
+    "risk": "Informational",
+    "confidence": "High",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "",
+    "evidence": "GET http://127.0.0.1:8001/profile/?address=688%20Zaproxy%20Ridge&csrfmiddlewaretoken=yqLudsvaQ8rx9KS9IN8td0AhhmJqAMIgg86OUHIrP9TGb9VtK1D8UW4IIfsT3ETq&email=zaproxy@example.com&full_name=Omar%20Radwan&",
+    "cwe": "16",
+    "solution": "Ensure that only POST is accepted where POST is expected."
+  },
+  {
+    "name": "GET for POST",
+    "risk": "Informational",
+    "confidence": "High",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "",
+    "evidence": "GET http://127.0.0.1:8001/register/?address=688%20Zaproxy%20Ridge&csrfmiddlewaretoken=2phAl9XmbOUv24BjpqZd14zRxvEKYLsnK7CU2oaDaPmE4tEDrEuSI03iYondrDDx&email=zaproxy@example.com&full_name=ZAP&national_",
+    "cwe": "16",
+    "solution": "Ensure that only POST is accepted where POST is expected."
+  },
+  {
+    "name": "GET for POST",
+    "risk": "Informational",
+    "confidence": "High",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "",
+    "evidence": "GET http://127.0.0.1:8001/transfer/?amount=3&csrfmiddlewaretoken=rTO730Rb0X0oSC6725DCx8nje7B0iU189B9rKf4sZYsxU19r4j8he4RKF0ktLMci&description=Zaproxy%20alias%20impedit%20expedita%20quisquam%20pariatur",
+    "cwe": "16",
+    "solution": "Ensure that only POST is accepted where POST is expected."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "High",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "Session Management Response Identified",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "csrftoken",
+    "evidence": "csrftoken",
+    "cwe": "-1",
+    "solution": "This is an informational alert rather than a vulnerability and so there is nothing to fix."
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/dashboard",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/login",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/profile",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/register",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/change-password/",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/1",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/3",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/2",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transactions/4",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Agent Fuzzer",
+    "risk": "Informational",
+    "confidence": "Medium",
+    "url": "http://127.0.0.1:8001/transfer",
+    "param": "Header User-Agent",
+    "evidence": "",
+    "cwe": "0",
+    "solution": ""
+  },
+  {
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "risk": "Informational",
+    "confidence": "Low",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "full_name",
+    "evidence": "",
+    "cwe": "20",
+    "solution": "Validate all input and sanitize output it before writing to any HTML attributes."
+  },
+  {
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "risk": "Informational",
+    "confidence": "Low",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "email",
+    "evidence": "",
+    "cwe": "20",
+    "solution": "Validate all input and sanitize output it before writing to any HTML attributes."
+  },
+  {
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "risk": "Informational",
+    "confidence": "Low",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "phone",
+    "evidence": "",
+    "cwe": "20",
+    "solution": "Validate all input and sanitize output it before writing to any HTML attributes."
+  },
+  {
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "risk": "Informational",
+    "confidence": "Low",
+    "url": "http://127.0.0.1:8001/profile/",
+    "param": "address",
+    "evidence": "",
+    "cwe": "20",
+    "solution": "Validate all input and sanitize output it before writing to any HTML attributes."
+  },
+  {
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "risk": "Informational",
+    "confidence": "Low",
+    "url": "http://127.0.0.1:8001/transactions/?q=ZAP&to=ZAP",
+    "param": "q",
+    "evidence": "",
+    "cwe": "20",
+    "solution": "Validate all input and sanitize output it before writing to any HTML attributes."
+  },
+  {
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "risk": "Informational",
+    "confidence": "Low",
+    "url": "http://127.0.0.1:8001/transactions/?q=ZAP&to=ZAP",
+    "param": "to",
+    "evidence": "",
+    "cwe": "20",
+    "solution": "Validate all input and sanitize output it before writing to any HTML attributes."
+  },
+  {
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "risk": "Informational",
+    "confidence": "Low",
+    "url": "http://127.0.0.1:8001/register/",
+    "param": "security_question",
+    "evidence": "",
+    "cwe": "20",
+    "solution": "Validate all input and sanitize output it before writing to any HTML attributes."
+  }
+]

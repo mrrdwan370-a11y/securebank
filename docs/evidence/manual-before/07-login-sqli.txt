@@ -1,0 +1,2 @@
+POST /login/ username=nosuchuser -> No account found with that username.
+POST /login/ username=' OR '1'='1' --  -> Incorrect password for that account.

@@ -1,0 +1,2 @@
+POST /transfer/ amount=-500.00 status 200
+omar balance 11275.5 -> 11775.5
