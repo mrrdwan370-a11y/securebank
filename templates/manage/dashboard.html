@@ -21,22 +21,22 @@
 <div class="row g-3">
   <div class="col-lg-6"><div class="sb-card">
     <div class="sb-section-title">Latest sign-in attempts</div>
-    <table class="table table-sm mb-0">
+    <table class="sb-table table table-sm mb-0">
       <thead><tr><th>User</th><th>IP</th><th>Result</th><th>Time</th></tr></thead>
       <tbody>{% for a in recent_logins %}
-        <tr><td>{{ a.username_attempted }}</td><td class="sb-muted">{{ a.ip_address }}</td>
-        <td>{% if a.success %}<span class="badge badge-sb">ok</span>{% else %}<span class="badge badge-bad">failed</span>{% endif %}</td>
-        <td class="sb-muted small">{{ a.created_at|date:"d M H:i" }}</td></tr>
+        <tr><td data-label="User">{{ a.username_attempted }}</td><td class="sb-muted" data-label="IP">{{ a.ip_address }}</td>
+        <td data-label="Result">{% if a.success %}<span class="badge badge-sb">ok</span>{% else %}<span class="badge badge-bad">failed</span>{% endif %}</td>
+        <td class="sb-muted small" data-label="Time">{{ a.created_at|date:"d M H:i" }}</td></tr>
       {% empty %}<tr><td colspan="4" class="sb-muted">No attempts yet.</td></tr>{% endfor %}</tbody>
     </table>
   </div></div>
   <div class="col-lg-6"><div class="sb-card">
     <div class="sb-section-title">Latest transfers</div>
-    <table class="table table-sm mb-0">
+    <table class="sb-table table table-sm mb-0">
       <thead><tr><th>Reference</th><th>From</th><th>To</th><th class="text-end">Amount</th></tr></thead>
       <tbody>{% for t in recent_transfers %}
-        <tr><td>{{ t.reference }}</td><td>{{ t.source_account.account_number }}</td><td>{{ t.destination_label }}</td>
-        <td class="text-end">{{ t.amount|floatformat:2 }}</td></tr>
+        <tr><td data-label="Reference">{{ t.reference }}</td><td data-label="From">{{ t.source_account.account_number }}</td><td data-label="To">{{ t.destination_label }}</td>
+        <td class="text-end" data-label="Amount">{{ t.amount|floatformat:2 }}</td></tr>
       {% empty %}<tr><td colspan="4" class="sb-muted">No transfers yet.</td></tr>{% endfor %}</tbody>
     </table>
   </div></div>

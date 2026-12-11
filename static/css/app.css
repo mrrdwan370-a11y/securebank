@@ -101,3 +101,66 @@ body {
 .sb-hero-text { color: #cbd7e6; }
 .sb-amount-unit { font-size: 1rem; }
 .sb-auth-wide { max-width: 34rem; }
+
+/* ---------- Phone layout (<= 767.98px) ---------------------------------- */
+@media (max-width: 767.98px) {
+  main.container { padding-left: .85rem; padding-right: .85rem; }
+  h1.h4 { font-size: 1.2rem; }
+
+  /* title + filter rows wrap instead of overflowing */
+  .d-flex.justify-content-between.align-items-center.mb-3 { flex-wrap: wrap; gap: .75rem; }
+  .sb-search { max-width: 100%; width: 100%; flex-wrap: wrap; gap: .5rem; }
+  .sb-search .form-control,
+  .sb-search .form-select,
+  .sb-search .btn { flex: 1 1 100%; width: 100%; margin-right: 0 !important; }
+
+  /* tables collapse into stacked cards */
+  .table-responsive { overflow-x: visible; }
+  .sb-table thead { display: none; }
+  .sb-table tbody tr {
+    display: block;
+    border: 1px solid #e3e9f2;
+    border-radius: .75rem;
+    padding: .55rem .8rem;
+    margin-bottom: .6rem;
+    background: #fff;
+  }
+  .sb-table tbody tr:last-child { margin-bottom: 0; }
+  .sb-table tbody td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .6rem;
+    border: 0;
+    padding: .3rem 0;
+    text-align: right !important;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .sb-table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 36%;
+    text-align: left;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--sb-muted);
+    font-weight: 600;
+  }
+  .sb-table tbody td[colspan] { display: block; text-align: left !important; }
+  .sb-table tbody td[colspan]::before { content: none; }
+
+  /* two column key/value table on the receipt page */
+  .sb-kv tr { display: flex; flex-wrap: wrap; border-bottom: 1px solid #eef2f7; }
+  .sb-kv th, .sb-kv td { flex: 1 1 50%; padding: .45rem .2rem; }
+
+  /* cards, hero and forms */
+  .sb-card { padding: 1rem; }
+  .sb-hero { padding: 1.6rem 1.2rem; }
+  .sb-hero h1 { font-size: 1.55rem; }
+  .sb-balance-card .amount { font-size: 1.6rem; }
+  .sb-stat { font-size: 1.3rem; }
+  .receipt { padding: 1rem; }
+  .sb-auth, .sb-auth-wide { margin: 1.2rem auto; max-width: 100%; }
+  .btn, .form-control, .form-select { font-size: 1rem; }
+}

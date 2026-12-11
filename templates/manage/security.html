@@ -7,21 +7,21 @@
 <div class="row g-3">
   <div class="col-lg-5"><div class="sb-card">
     <div class="sb-section-title">Failed sign-ins by address</div>
-    <table class="table table-sm mb-0">
+    <table class="sb-table table table-sm mb-0">
       <thead><tr><th>IP address</th><th>Attempts</th><th>Usernames tried</th></tr></thead>
       <tbody>{% for ip, info in grouped.items %}
-        <tr><td>{{ ip|default:"unknown" }}</td><td><span class="badge badge-bad">{{ info.count }}</span></td>
-        <td class="sb-muted small">{{ info.usernames|join:", " }}</td></tr>
+        <tr><td data-label="IP address">{{ ip|default:"unknown" }}</td><td data-label="Attempts"><span class="badge badge-bad">{{ info.count }}</span></td>
+        <td class="sb-muted small" data-label="Usernames tried">{{ info.usernames|join:", " }}</td></tr>
       {% empty %}<tr><td colspan="3" class="sb-muted">No failed attempts recorded.</td></tr>{% endfor %}</tbody>
     </table>
   </div></div>
   <div class="col-lg-7"><div class="sb-card">
     <div class="sb-section-title">Audit log</div>
-    <table class="table table-sm mb-0">
+    <table class="sb-table table table-sm mb-0">
       <thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>When</th></tr></thead>
       <tbody>{% for a in audits %}
-        <tr><td>{{ a.action }}</td><td>{{ a.actor_label }}</td><td class="sb-muted">{{ a.target }}</td>
-        <td class="sb-muted small">{{ a.created_at|date:"d M H:i" }}</td></tr>
+        <tr><td data-label="Action">{{ a.action }}</td><td data-label="Actor">{{ a.actor_label }}</td><td class="sb-muted" data-label="Target">{{ a.target }}</td>
+        <td class="sb-muted small" data-label="When">{{ a.created_at|date:"d M H:i" }}</td></tr>
       {% empty %}<tr><td colspan="4" class="sb-muted">No audit entries yet.</td></tr>{% endfor %}</tbody>
     </table>
   </div></div>

@@ -5,13 +5,13 @@
   <h1 class="h4 mb-0">Accounts</h1><a class="small" href="/manage/">&larr; Overview</a>
 </div>
 <div class="sb-card">
-  <table class="table align-middle mb-0">
+  <table class="sb-table table align-middle mb-0">
     <thead><tr><th>Account</th><th>Holder</th><th>Type</th><th class="text-end">Balance (EGP)</th><th>Status</th><th>Opened</th></tr></thead>
     <tbody>{% for a in accounts %}
-      <tr><td>{{ a.account_number }}</td><td>{{ a.user.display_name }}</td><td>{{ a.get_account_type_display }}</td>
-      <td class="text-end">{{ a.balance|floatformat:2 }}</td>
-      <td><span class="badge badge-sb">{{ a.status }}</span></td>
-      <td class="sb-muted small">{{ a.opened_at|date:"d M Y" }}</td></tr>
+      <tr><td data-label="Account">{{ a.account_number }}</td><td data-label="Holder">{{ a.user.display_name }}</td><td data-label="Type">{{ a.get_account_type_display }}</td>
+      <td class="text-end" data-label="Balance (EGP)">{{ a.balance|floatformat:2 }}</td>
+      <td data-label="Status"><span class="badge badge-sb">{{ a.status }}</span></td>
+      <td class="sb-muted small" data-label="Opened">{{ a.opened_at|date:"d M Y" }}</td></tr>
     {% endfor %}</tbody>
   </table>
 </div>

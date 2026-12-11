@@ -7,7 +7,7 @@
   <div class="col-lg-6">
     <div class="sb-card">
       <div class="sb-stat mb-3">{{ tx.amount|floatformat:2 }} EGP</div>
-      <table class="table table-sm mb-0">
+      <table class="table table-sm mb-0 sb-kv">
         <tr><th>Status</th><td><span class="badge badge-sb">{{ tx.status }}</span></td></tr>
         <tr><th>From account</th><td>{{ tx.source_account.account_number }}</td></tr>
         <tr><th>Account holder</th><td>{{ tx.source_account.user.display_name }}</td></tr>
